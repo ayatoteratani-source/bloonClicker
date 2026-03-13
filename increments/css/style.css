@@ -1,0 +1,568 @@
+/*
+Author(s): Ayato Teratani, Enzo Tem
+Date Created: 2026-02-05
+Last Modified: 2026-02-27
+Description: Stylesheet for a BTD-inspired cookie clicker game.
+*/
+@font-face {
+  font-family: "Luckiest Guy";
+  src: url("../fonts/LuckiestGuy-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Luckiest Guy", Arial, Helvetica, sans-serif;
+  scrollbar-color: #0096ff rgba(0, 0, 0, 0.4);
+  margin: 0;
+}
+
+#container {
+  height: 100vh;
+  display: flex;
+}
+
+.tile {
+  text-align: center;
+  border-left: 5px solid gray;
+}
+
+.tile.left {
+  width: 30%;
+  color: white;
+  background-image: url("../images/map1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-left: none;
+  position: relative;
+  overflow: hidden;
+  transition: background-image 0.5s;
+}
+
+.tile.left #red-bloon,
+.upgrade,
+.badge {
+  transition: transform 0.3s ease;
+  transform: scale(1);
+  user-select: none;
+}
+
+.tile.left #red-bloon:hover,
+.upgrade:hover {
+  transform: scale(1.1);
+}
+
+.tile.left #red-bloon:active,
+.upgrade:active,
+#helpButton:active {
+  transform: scale(0.9);
+}
+
+.tile.middle,
+.tile.right {
+  color: white;
+  width: 45%;
+  background-image: url("../images/background.png");
+  background-size: cover;
+  position: relative;
+  overflow-y: auto;
+}
+
+.tile.right {
+  width: 25%;
+}
+
+#score,
+#name,
+#bps {
+  margin: 10px;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+#name::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+#name {
+  appearance: none;
+  border: none;
+  outline: none;
+  color: white;
+  font-family: inherit;
+  text-align: center;
+  border-radius: 20px;
+  margin: 10px;
+  margin-top: 40px;
+  font-size: 30px;
+  width: 90%;
+}
+
+#score,
+#bps {
+  margin: 0;
+}
+
+#score {
+  font-size: 40px;
+}
+
+#bps {
+  font-size: 20px;
+}
+
+#red-bloon {
+  width: 50%;
+  background-position: center;
+  position: relative;
+  z-index: 10;
+  display: block;
+  margin: 20% auto 0 auto;
+}
+
+.show {
+  display: none;
+  white-space: nowrap;
+  border-bottom: 5px solid gray;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding-top: 10px;
+  padding-bottom: 5px;
+}
+
+.show div {
+  overflow-x: auto;
+}
+
+.show p {
+  margin: 10px auto;
+  padding: 5px 15px;
+  display: inline-block;
+  max-width: 90%;
+  text-align: center;
+  background-image: linear-gradient(to right, orangered, gold);
+  box-shadow: 2px 2px darkgray;
+  border-radius: 10px;
+  font-size: 25px;
+}
+
+.render-icon,
+.badge {
+  width: calc(100% / 8);
+  height: 100px;
+  margin: 0 3px;
+  object-fit: contain;
+}
+
+#badges {
+  display: flex;
+  justify-content: space-evenly;
+  overflow-x: auto;
+  padding: 10px;
+}
+
+.show.badges p,
+.show.popups p {
+  background: linear-gradient(#ffd700, #ffe66d, #b8860b);
+}
+
+.badge {
+  display: inline-block;
+  width: calc(100% / 6);
+  background-image: url("../images/badge.webp");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 20px;
+}
+
+.popup .badge {
+  width: 50px;
+  height: 50px;
+  padding: 10px;
+}
+
+.badge:hover {
+  transform: scale(1.15);
+}
+
+.show.popups {
+  background-color: transparent;
+  border: none;
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 20px;
+  width: auto;
+  max-width: 90vw;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.popup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 16px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.3s ease;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.popup.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.header.right,
+.header.middle {
+  text-align: center;
+  margin: 20px;
+  border-radius: 10px;
+  border: 2px solid lightgray;
+  box-shadow: 3px 3px gray;
+  background-color: yellowgreen;
+}
+
+.header.middle {
+  margin: 15px 0;
+}
+
+.header.middle:first-child {
+  margin-top: 0;
+}
+
+.show,
+.achs p,
+.stats p,
+.upgrade p,
+.header.right,
+.header.middle,
+#helpButton {
+  text-shadow: 2px 2px 4px black;
+}
+
+.upgrade {
+  border: 1px solid lightgray;
+  border-radius: 20px;
+  padding: 5px;
+}
+
+.upgrade:hover {
+  border: 4px solid gold;
+}
+
+.upgrade p {
+  font-size: 30px;
+  margin: 0;
+}
+
+.upgrade img {
+  width: 120px;
+  height: 120px;
+  margin: 5px;
+  border-radius: 20px;
+  object-fit: contain;
+}
+
+.pair {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pair.hero .upgrade,
+.pair.hero .stats,
+.pair.achs .ach {
+  background-image: linear-gradient(#ffd700, #b8860b);
+}
+
+.pair.primary .upgrade,
+.pair.primary .stats {
+  background-image: linear-gradient(#1e90ff, #0047ab);
+}
+
+.pair.military .upgrade,
+.pair.military .stats {
+  background-image: linear-gradient(#32cd32, #006400);
+}
+
+.pair.support .upgrade,
+.pair.support .stats {
+  background-image: linear-gradient(#ffa500, #d2691e);
+}
+
+.pair.magic .upgrade,
+.pair.magic .stats {
+  background-image: linear-gradient(#9370db, #4b0082);
+}
+
+.help {
+  display: block;
+  width: 100%;
+  padding: 5px;
+  border-bottom: 5px solid gray;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#helpButton {
+  font-size: 1.25rem;
+  padding: 5px 15px;
+  background: linear-gradient(#ffd700, #ffe66d, #b8860b);
+  box-shadow: 2px 2px darkgray;
+  border-radius: 10px;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  color: rgb(215, 215, 215);
+  display: block;
+  margin: 5px;
+  text-align: left;
+}
+
+#helpButton:hover {
+  transform: scale(1.1);
+  color: white;
+}
+
+#helpButton.active {
+  color: white;
+}
+
+ul {
+  display: inline-block;
+  text-align: left;
+  font-size: 20px;
+  margin: 0;
+}
+
+.help.menu {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 40px);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  display: none;
+  z-index: 100;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.stats,
+.ach {
+  display: flex;
+  width: 50%;
+  padding: 10px;
+  border: 2px solid lightgray;
+  border-radius: 10px;
+  box-shadow: 2px 2px gray;
+}
+
+.stats div,
+.ach div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.stats p,
+.ach p {
+  font-size: 20px;
+  text-align: left;
+  margin: 0 10px;
+}
+
+.stats img,
+.ach img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.stats .name,
+.ach .name {
+  font-size: 25px;
+}
+
+.ach .status {
+  font-size: 25px;
+  color: red;
+}
+
+.floatText {
+  position: fixed;
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+  text-shadow: 5px 5px 5px black;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+}
+
+.flydart {
+  position: absolute;
+  width: 80px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#banana {
+  position: fixed;
+  width: 100px;
+  cursor: pointer;
+  z-index: 2000;
+  display: none;
+  transform: scale(0);
+  transition: transform 0.4s ease;
+}
+
+@keyframes bananaEffect {
+  0% {
+    transform: scale(0.9);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(0.9);
+  }
+}
+
+.banana-effect {
+  animation: bananaEffect 0.75s infinite ease-in-out;
+}
+
+/* --- Tablet Styles --- */
+@media (max-width: 1024px) {
+  .tile.left {
+    width: 35%;
+  }
+
+  .tile.middle {
+    width: 40%;
+  }
+
+  .tile.right {
+    width: 25%;
+  }
+
+  #score {
+    font-size: 30px;
+  }
+
+  #bps {
+    font-size: 16px;
+  }
+
+  #name {
+    width: 90%;
+    font-size: 24px;
+  }
+
+  #red-bloon {
+    width: 70%;
+    margin-top: 25%;
+  }
+
+  .pair {
+    flex-wrap: wrap;
+  }
+
+  .upgrade img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .upgrade p {
+    font-size: 20px;
+  }
+
+  ul {
+    font-size: 18px;
+  }
+
+  #banana {
+    width: 80px;
+  }
+
+  #badges {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 15px;
+  }
+
+  .badge {
+    min-width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    background-size: contain;
+  }
+
+  .show {
+    white-space: normal;
+  }
+
+  .show div {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    overflow-x: auto;
+  }
+
+  .stats,
+  .ach {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 80%;
+  }
+
+  .stats div,
+  .ach div {
+    width: 100%;
+    align-items: center;
+  }
+
+  .stats img,
+  .ach img {
+    margin-bottom: 10px;
+    width: 110px;
+    height: 110px;
+  }
+
+  .stats p,
+  .ach p {
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    font-size: 18px;
+  }
+
+  .render-icon {
+    width: 110px;
+    height: 110px;
+  }
+}

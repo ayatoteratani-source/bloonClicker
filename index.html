@@ -1,0 +1,308 @@
+<!doctype html>
+<!--
+Author(s): Ayato Teratani, Enzo Tem
+Date Created: 2026-02-05
+Last Modified: 2026-02-27
+Description: BTD-inspired cookie clicker game.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>0 bloons - Bloons Popper</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/upgrades.js"></script>
+    <script src="js/increments.js"></script>
+  </head>
+
+  <body>
+    <div id="container">
+      <div class="tile left">
+        <input
+          id="name"
+          type="text"
+          placeholder="ENTER NAME HERE"
+          autocomplete="name"
+        />
+        <h1 id="score">0 BLOONS</h1>
+        <h1 id="bps">PER SECOND: 0</h1>
+        <img id="red-bloon" src="images/red-bloon.png" />
+      </div>
+
+      <div class="tile middle">
+        <div class="show help">
+          <button id="helpButton" type="button">HELP</button>
+        </div>
+        <div class="help menu">
+          <h1 class="header middle">HOW TO PLAY</h1>
+          <ul>
+            <li>ENTER A NAME FOR YOUR MONKEY SQUAD</li>
+            <li>CLICK ON THE RED BALLOON TO POP BLOONS</li>
+            <li>BUY TOWERS TO AUTOMATICALLY POP BLOONS</li>
+            <li>BUY HEROES TO INCREASE CLICK VALUE</li>
+            <li>COLLECT BANANAS TO EARN BONUSES</li>
+          </ul>
+          <h1 class="header middle">UPGRADES</h1>
+          <div class="pair hero">
+            <div class="stats quincy">
+              <img src="images/quincy.png" />
+              <div>
+                <p class="name">QUINCY</p>
+                <p>CLASS: HERO</p>
+                <p>TYPE: CLICK</p>
+                <p>ABILITY: 5X MULTIPLIER</p>
+              </div>
+            </div>
+            <div class="stats benjamin">
+              <img src="images/benjamin.png" />
+              <div>
+                <p class="name">BENJAMIN</p>
+                <p>CLASS: HERO</p>
+                <p>TYPE: CLICK</p>
+                <p>ABILITY: 10X MULTIPLIER</p>
+              </div>
+            </div>
+          </div>
+          <div class="pair hero">
+            <div class="stats sauda">
+              <img src="images/sauda.png" />
+              <div>
+                <p class="name">SAUDA</p>
+                <p>CLASS: HERO</p>
+                <p>TYPE: CLICK</p>
+                <p>ABILITY: +1 PER TOWER</p>
+              </div>
+            </div>
+            <div class="stats adora">
+              <img src="images/adora.png" />
+              <div>
+                <p class="name">ADORA</p>
+                <p>CLASS: HERO</p>
+                <p>TYPE: CLICK</p>
+                <p>ABILITY: +5% OF BPS</p>
+              </div>
+            </div>
+          </div>
+          <div class="pair primary">
+            <div class="stats dart">
+              <img src="images/dart.png" />
+              <div>
+                <p class="name">DART MONKEY</p>
+                <p>CLASS: TOWER</p>
+                <p>TYPE: AUTO</p>
+                <p>BPS: 0.5</p>
+              </div>
+            </div>
+            <div class="stats cannon">
+              <img src="images/cannon.png" />
+              <div>
+                <p class="name">BOMB SHOOTER</p>
+                <p>CLASS: TOWER</p>
+                <p>TYPE: AUTO</p>
+                <p>BPS: 3</p>
+              </div>
+            </div>
+          </div>
+          <div class="pair military">
+            <div class="stats sniper">
+              <img src="images/sniper.png" />
+              <div>
+                <p class="name">SNIPER MONKEY</p>
+                <p>CLASS: TOWER</p>
+                <p>TYPE: AUTO</p>
+                <p>BPS: 15</p>
+              </div>
+            </div>
+            <div class="stats ace">
+              <img src="images/ace.png" />
+              <div>
+                <p class="name">MONKEY ACE</p>
+                <p>CLASS: TOWER</p>
+                <p>TYPE: AUTO</p>
+                <p>BPS: 80</p>
+              </div>
+            </div>
+          </div>
+          <div class="pair support">
+            <div class="stats spike">
+              <img src="images/spike.png" />
+              <div>
+                <p class="name">SPIKE FACTORY</p>
+                <p>CLASS: TOWER</p>
+                <p>TYPE: AUTO</p>
+                <p>BPS: 400</p>
+              </div>
+            </div>
+            <div class="stats farm">
+              <img src="images/farm.png" />
+              <div>
+                <p class="name">BANANA FARM</p>
+                <p>CLASS: TOWER</p>
+                <p>TYPE: AUTO</p>
+                <p>BPS: 2K</p>
+              </div>
+            </div>
+          </div>
+          <div class="pair magic">
+            <div class="stats wizard">
+              <img src="images/wizard.png" />
+              <div>
+                <p class="name">WIZARD MONKEY</p>
+                <p>CLASS: TOWER</p>
+                <p>TYPE: AUTO</p>
+                <p>BPS: 10K</p>
+              </div>
+            </div>
+            <div class="stats super">
+              <img src="images/super.png" />
+              <div>
+                <p class="name">SUPER MONKEY</p>
+                <p>CLASS: TOWER</p>
+                <p>TYPE: AUTO</p>
+                <p>BPS: 100K</p>
+              </div>
+            </div>
+          </div>
+          <h1 class="header middle">ACHIEVEMENTS</h1>
+          <div class="pair achs">
+            <div class="ach first">
+              <img src="images/dart1.png" />
+              <div>
+                <p class="name">NEW BEGINNINGS</p>
+                <p>POP YOUR FIRST BLOON</p>
+                <p class="status first">LOCKED</p>
+              </div>
+            </div>
+            <div class="ach bps">
+              <img src="images/farmer.png" />
+              <div>
+                <p class="name">IT'S OVER 1000!</p>
+                <p>REACH 1K BPS</p>
+                <p class="status bps">LOCKED</p>
+              </div>
+            </div>
+          </div>
+          <div class="pair achs">
+            <div class="ach banana">
+              <img src="images/banana.png" />
+              <div>
+                <p class="name">BANANA BONANZA</p>
+                <p>COLLECT A BANANA</p>
+                <p class="status banana">LOCKED</p>
+              </div>
+            </div>
+            <div class="ach million">
+              <img src="images/stonks.webp" />
+              <div>
+                <p class="name">MONKEY OF WALL STREET</p>
+                <p>POP 1M BLOONS</p>
+                <p class="status million">LOCKED</p>
+              </div>
+            </div>
+          </div>
+          <div class="pair achs">
+            <div class="ach heroes">
+              <img src="images/trueadora.png" />
+              <div>
+                <p class="name">AVENGERS ASSEMBLE</p>
+                <p>OWN EVERY HERO</p>
+                <p class="status heroes">LOCKED</p>
+              </div>
+            </div>
+            <div class="ach towers">
+              <img src="images/robomonkey.png" />
+              <div>
+                <p class="name">DESTROYER OF BLOONS</p>
+                <p>OWN EVERY TOWER</p>
+                <p class="status towers">LOCKED</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="show badges">
+          <p>BADGES</p>
+          <div id="badges"></div>
+        </div>
+        <div class="show popups"></div>
+        <div class="show quincy"></div>
+        <div class="show benjamin"></div>
+        <div class="show sauda"></div>
+        <div class="show adora"></div>
+        <div class="show dart"></div>
+        <div class="show cannon"></div>
+        <div class="show sniper"></div>
+        <div class="show ace"></div>
+        <div class="show spike"></div>
+        <div class="show farm"></div>
+        <div class="show wizard"></div>
+        <div class="show super"></div>
+      </div>
+
+      <div class="tile right">
+        <h1 class="header right">HEROES</h1>
+        <div class="pair hero">
+          <div class="upgrade quincy">
+            <img src="images/quincy.png" />
+            <p>$200</p>
+          </div>
+          <div class="upgrade benjamin">
+            <img src="images/benjamin.png" />
+            <p>$5K</p>
+          </div>
+        </div>
+        <div class="pair hero">
+          <div class="upgrade sauda">
+            <img src="images/sauda.png" />
+            <p>$50K</p>
+          </div>
+          <div class="upgrade adora">
+            <img src="images/adora.png" />
+            <p>$150K</p>
+          </div>
+        </div>
+        <h1 class="header right">TOWERS</h1>
+        <div class="pair primary">
+          <div class="upgrade dart">
+            <img src="images/dart.png" />
+            <p>$15</p>
+          </div>
+          <div class="upgrade cannon">
+            <img src="images/cannon.png" />
+            <p>$60</p>
+          </div>
+        </div>
+        <div class="pair military">
+          <div class="upgrade sniper">
+            <img src="images/sniper.png" />
+            <p>$250</p>
+          </div>
+          <div class="upgrade ace">
+            <img src="images/ace.png" />
+            <p>$1K</p>
+          </div>
+        </div>
+        <div class="pair support">
+          <div class="upgrade spike">
+            <img src="images/spike.png" />
+            <p>$4K</p>
+          </div>
+          <div class="upgrade farm">
+            <img src="images/farm.png" />
+            <p>$15K</p>
+          </div>
+        </div>
+        <div class="pair magic">
+          <div class="upgrade wizard">
+            <img src="images/wizard.png" />
+            <p>$60K</p>
+          </div>
+          <div class="upgrade super">
+            <img src="images/super.png" />
+            <p>$250K</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <img id="banana" src="images/banana.png" />
+  </body>
+</html>
